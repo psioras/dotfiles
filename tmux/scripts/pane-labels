@@ -1,0 +1,5 @@
+#!/bin/sh
+# pane-labels <window>: show pane labels (top border) only when the window has more than one pane.
+n=$(tmux display -p -t "$1" '#{window_panes}' 2>/dev/null) || exit 0
+[ "$n" -gt 1 ] && s=top || s=off
+tmux set -w -t "$1" pane-border-status "$s"

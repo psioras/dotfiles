@@ -1,0 +1,10 @@
+# Icons for the program running in a window (tmux-nerd-font-window-name plugin).
+# Shell windows don't use this: they get a folder-content icon from scripts/dir-icon.
+config:
+  fallback-icon: ""
+  show-name: true
+
+icons:
+  claude: "󰚩"
+  terraform: "󱁢"
+  tofu: "󱁢"

@@ -1,0 +1,45 @@
+onboarding = false
+# Keybindings translated from ~/.config/tmux/tmux.conf.
+[keys]
+prefix = "alt+a"
+
+# General
+reload_config = "prefix+q"
+detach = "prefix+d"
+
+# Panes
+split_horizontal = "prefix+n"
+split_vertical = "prefix+v"
+close_pane = "prefix+x"
+focus_pane_left = "ctrl+alt+left"
+focus_pane_right = "ctrl+alt+right"
+focus_pane_up = "ctrl+alt+up"
+focus_pane_down = "ctrl+alt+down"
+resize_mode = "prefix+alt+r"
+
+# Tabs correspond to tmux windows.
+rename_tab = "prefix+r"
+new_tab = "prefix+c"
+close_tab = "prefix+k"
+switch_tab = "prefix+1..9"
+previous_tab = "alt+left"
+next_tab = "alt+right"
+
+# Workspaces correspond to tmux sessions.
+rename_workspace = "prefix+shift+r"
+new_workspace = "prefix+shift+c"
+close_workspace = "prefix+shift+k"
+previous_workspace = "alt+up"
+next_workspace = "alt+down"
+
+[ui]
+agent_panel_sort = "spaces"
+show_agent_labels_on_pane_borders = true
+
+status_indicators = "symbols"
+[theme]
+name = "gruvbox"
+auto_switch = false
+
+[ui.toast]
+delivery = "herdr"

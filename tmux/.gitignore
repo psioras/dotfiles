@@ -1,0 +1,5 @@
+# Downloaded by tpm on first start (see tmux.conf)
+plugins/
+# Syncthing marker and local backups
+.stfolder/
+*.bak*

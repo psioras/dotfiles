@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+# ssh-pane host  <pane_pid> <pane_tty>               -> "user@host" (the ssh target if the pane runs ssh)
+# ssh-pane split <pane_pid> <pane_tty> <split args>  -> split the pane; if it runs ssh, ssh again in the new one
+#                                                       (exit there returns to a local shell)
+mode=$1 pane_pid=$2 tty=$3; shift 3
+
+# Walk down from the pane's shell to its foreground process, stopping at an ssh client.
+# Prints "user<TAB>command" of that process.
+info=$(ps -t "$tty" -o user=,pid=,ppid=,args= 2>/dev/null | awk -v p="$pane_pid" '
+  { u[$2] = $1; if (!(($3) in kid)) kid[$3] = $2; c = $0; sub(/^ *[^ ]+ +[0-9]+ +[0-9]+ +/, "", c); cmd[$2] = c }
+  END {
+    while ((p in kid) && cmd[p] !~ /^([^ ]*\/)?ssh /) p = kid[p]
+    printf "%s\t%s", u[p], cmd[p]
+  }')
+user=${info%%$'\t'*} cmd=${info#*$'\t'}
+case $cmd in ssh\ *|*/ssh\ *) ssh_args=${cmd#*ssh } ;; *) ssh_args= ;; esac
+
+case $mode in
+  host)
+    host=${HOSTNAME%%.*}
+    if [ -n "$ssh_args" ]; then
+      # shellcheck disable=SC2086
+      cfg=$(ssh -G $ssh_args 2>/dev/null)
+      user=$(awk '/^user / { print $2; exit }' <<<"$cfg")
+      host=$(awk '/^hostname / { print $2; exit }' <<<"$cfg")
+      case $host in *[A-Za-z-].*) host=${host%%.*} ;; esac   # short name, but keep IPs whole
+    fi
+    [ "$user" = root ] && user="#[fg=red,bold]root#[nobold,fg=brightblack]"
+    printf '%s@%s' "${user:-$USER}" "$host"
+    ;;
+  split)
+    # new pane = normal local shell with the ssh command typed into it, so exit
+    # (or a lost connection) returns to that shell instead of closing the pane
+    pane=$(tmux split-window -P -F '#{pane_id}' "$@") || exit
+    if [ -n "$ssh_args" ]; then
+      tmux send-keys -t "$pane" -l "ssh $ssh_args" \; send-keys -t "$pane" Enter
+    fi
+    ;;
+esac

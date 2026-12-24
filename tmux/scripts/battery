@@ -1,0 +1,13 @@
+#!/bin/sh
+# battery: "↑87%" charging, "↓87%" on battery (red below 20%), "100%" full; prints nothing without a battery
+for b in /sys/class/power_supply/BAT*; do
+  [ -r "$b/capacity" ] || continue
+  cap=$(cat "$b/capacity")
+  case $(cat "$b/status" 2>/dev/null) in
+    Charging)    s='↑' ;;
+    Discharging) s='↓'; [ "$cap" -lt 20 ] && s='#[fg=red,bold]↓' ;;
+    *)           s='' ;;
+  esac
+  printf '%s%s%%#[default,fg=brightblack]  ' "$s" "$cap"
+  exit
+done

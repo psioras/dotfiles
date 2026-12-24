@@ -1,0 +1,23 @@
+gui:
+  nerdFontsVersion: "3"
+  showFileIcons: true
+  # gruvbox-material (dark, medium)
+  theme:
+    activeBorderColor: ["#a9b665", bold]
+    inactiveBorderColor: ["#7c6f64"]
+    searchingActiveBorderColor: ["#d8a657", bold]
+    optionsTextColor: ["#7daea3"]
+    selectedLineBgColor: ["#504945"]
+    inactiveViewSelectedLineBgColor: ["#3c3836"]
+    cherryPickedCommitFgColor: ["#282828"]
+    cherryPickedCommitBgColor: ["#89b482"]
+    markedBaseCommitFgColor: ["#282828"]
+    markedBaseCommitBgColor: ["#d8a657"]
+    unstagedChangesColor: ["#ea6962"]
+    defaultFgColor: ["#d4be98"]
+git:
+  diffRenderers:
+    # delta: line numbers in a left gutter instead of the @@ header
+    - colorArg: always
+      command: >-
+        delta --dark --paging=never --line-numbers --syntax-theme=gruvbox-dark --file-style='#d8a657 bold' --file-decoration-style='#504945 ul' --hunk-header-style=syntax --hunk-header-decoration-style=none --minus-style='syntax "#4c3432"' --minus-emph-style='syntax "#6b3f3c"' --plus-style='syntax "#3b4439"' --plus-emph-style='syntax "#50604a"' --line-numbers-minus-style='#ea6962' --line-numbers-plus-style='#a9b665' --line-numbers-zero-style='#7c6f64' --line-numbers-left-style='#504945' --line-numbers-right-style='#504945'

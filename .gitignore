@@ -1,0 +1,56 @@
+# Ignore everything, then allow only what's listed. New apps stay out automatically.
+# To add a whole folder: "!/name/". For one file only, use three lines: "!/name/", "/name/*", "!/name/file".
+# Without the middle line the whole folder gets published, tokens included (gh/hosts.yml for example).
+/*
+
+!/.gitignore
+!/install.sh
+!/dotfiles.sh
+!/README.md
+!/starship.toml
+
+!/nvim/
+!/tmux/
+!/zsh/
+
+!/git/
+/git/*
+!/git/config
+!/git/ignore
+
+!/lazygit/
+/lazygit/*
+!/lazygit/config.yml
+
+!/k9s/
+/k9s/*
+!/k9s/config.yaml
+!/k9s/skins/
+
+!/hunk/
+/hunk/*
+!/hunk/config.toml
+
+!/herdr/
+/herdr/*
+!/herdr/config.toml
+
+!/claude/
+/claude/*
+!/claude/CLAUDE.md
+!/claude/statusline-command.sh
+
+# Never, wherever they are
+/nvim/lazy-lock.json
+/tmux/plugins/
+/tmux/oh-my-tmux/
+.stfolder/
+.stversions/
+*.sync-conflict-*
+*.bak*
+*.log
+*.zwc
+.env
+*.pem
+*.key
+id_*

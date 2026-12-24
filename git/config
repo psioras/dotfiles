@@ -1,0 +1,40 @@
+# Name and email stay out of this repo: config.local is this machine's default,
+# config.github replaces it in any repo with a github.com remote
+[include]
+	path = config.local
+[includeIf "hasconfig:remote.*.url:git@github.com:*/**"]
+	path = config.github
+[includeIf "hasconfig:remote.*.url:https://github.com/**"]
+	path = config.github
+[filter "lfs"]
+	clean = git-lfs clean -- %f
+	smudge = git-lfs smudge -- %f
+	process = git-lfs filter-process
+	required = true
+[core]
+	pager = "if command -v delta >/dev/null; then delta --navigate; else less; fi"
+[interactive]
+	diffFilter = "if command -v delta >/dev/null; then delta --color-only; else cat; fi"
+[delta]
+	dark = true
+	line-numbers = true
+	syntax-theme = gruvbox-dark
+	file-style = "#d8a657 bold"
+	file-decoration-style = "#504945 ul"
+	hunk-header-style = syntax
+	hunk-header-decoration-style = none
+	minus-style = "syntax \"#4c3432\""
+	minus-emph-style = "syntax \"#6b3f3c\""
+	plus-style = "syntax \"#3b4439\""
+	plus-emph-style = "syntax \"#50604a\""
+	line-numbers-minus-style = "#ea6962"
+	line-numbers-plus-style = "#a9b665"
+	line-numbers-zero-style = "#7c6f64"
+[push]
+	autoSetupRemote = true
+[fetch]
+	prune = true
+[rerere]
+	enabled = true
+[merge]
+	conflictStyle = zdiff3

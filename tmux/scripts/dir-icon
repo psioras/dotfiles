@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# dir-icon <path> [name|path]
+# Prints a Nerd Font icon for what the directory contains, then its name (or ~/path).
+dir=${1:-$PWD}
+has()  { local f; for f; do [ -e "$dir/$f" ] && return 0; done; return 1; }
+glob() { compgen -G "$dir/$1" >/dev/null; }
+
+if   [ "$dir" = "$HOME" ];                             then icon=""  # home
+elif has Chart.yaml;                                   then icon="󰠳"  # helm chart
+elif has kustomization.yaml kustomization.yml;         then icon="󱃾"  # kubernetes
+elif glob '*.tf';                                      then icon="󱁢"  # terraform
+elif has ansible.cfg playbook.yml site.yml;            then icon="󱂚"  # ansible
+elif has Dockerfile Containerfile compose.yaml compose.yml docker-compose.yml docker-compose.yaml \
+     || glob '*.Dockerfile';                           then icon=""  # docker
+elif has go.mod;                                       then icon="󰟓"  # go
+elif has Cargo.toml;                                   then icon=""  # rust
+elif has package.json;                                 then icon=""  # node
+elif has pyproject.toml requirements.txt setup.py;     then icon=""  # python
+elif has Jenkinsfile;                                  then icon=""  # jenkins
+elif has .git;                                         then icon=""  # git repo
+else                                                        icon=""  # folder
+fi
+
+if [ "${2:-name}" = path ]; then label=${dir/#$HOME/\~}
+elif [ "$dir" = "$HOME" ]; then label="~"
+else label=${dir##*/}
+fi
+printf '%s %s' "$icon" "$label"

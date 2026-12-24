@@ -1,0 +1,55 @@
+add_newline = false
+format = "$hostname$directory$git_branch$git_state$git_status$character"
+right_format = "$cmd_duration$python$nodejs$golang$rust$docker_context$aws$status"
+
+[hostname]
+ssh_symbol = " "
+format = "[$ssh_symbol$hostname]($style) "
+
+[directory]
+truncation_length = 3
+read_only = " 󰌾"
+style = "bold cyan"
+
+[git_branch]
+symbol = " "
+format = "[$symbol$branch]($style) "
+style = "bold purple"
+
+[git_status]
+format = "([$all_status$ahead_behind]($style) )"
+
+[character]
+success_symbol = "[❯](bold green)"
+error_symbol = "[❯](bold red)"
+
+[cmd_duration]
+format = "[ $duration]($style) "
+
+[python]
+symbol = " "
+format = "[$symbol$version( \\($virtualenv\\))]($style) "
+
+[nodejs]
+symbol = " "
+format = "[$symbol$version]($style) "
+
+[golang]
+symbol = " "
+format = "[$symbol$version]($style) "
+
+[rust]
+symbol = "󱘗 "
+format = "[$symbol$version]($style) "
+
+[docker_context]
+symbol = " "
+format = "[$symbol$context]($style) "
+
+[aws]
+symbol = "  "
+format = "[$symbol$profile( $region)]($style) "
+
+[status]
+disabled = false
+format = "[✘ $status]($style) "
