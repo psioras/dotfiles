@@ -156,7 +156,7 @@ vfind() {
     local -x VSSH=1   # one shared ssh connection for find, previews and nvim
     local host="$1" dir="${2:-.}" file
     file=$(ssh "$host" "find ${(q)dir} -type f -not -path '*/.git/*' -not -path '*/node_modules/*' -not -path '*/.venv/*' -not -path '*/__pycache__/*' 2>/dev/null" |
-        fzf --prompt="$host> " --preview "ssh $host head -100 {}") || return
+        fzf --prompt="$host> " --preview "ssh $host \"head -100 -- \$(printf %q {})\"") || return
     [[ "$file" != /* ]] && file="${file#./}"
     nvim "scp://$host/$file"
 }
@@ -200,6 +200,9 @@ done
 
 # Starship owns the prompt.
 command -v starship >/dev/null 2>&1 && eval "$(starship init zsh)"
+
+# This machine only (not in the repo): extra aliases, tokens, startup commands
+[[ -r ~/.zshrc.local ]] && source ~/.zshrc.local
 
 # ssh agent, shared by all terminals. No key is loaded here, so opening a terminal never asks for a
 # passphrase. With "AddKeysToAgent yes" in ~/.ssh/config, each key asks once per boot, on first use.

@@ -12,6 +12,9 @@
 !/nvim/
 !/tmux/
 !/zsh/
+/zsh/*
+!/zsh/.zshrc
+!/zsh/fzf.sh
 
 !/git/
 /git/*
@@ -51,6 +54,7 @@
 *.log
 *.zwc
 .env
+.env.*
 *.pem
 *.key
 id_*

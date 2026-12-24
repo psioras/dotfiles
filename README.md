@@ -75,14 +75,14 @@ git -C ~/.config pull         # only get changes
 
 `.gitignore` ignores everything except what it lists, so new apps (firefox/ etc.) stay out.
 
-- `nvim/`, `tmux/`, `zsh/`: the whole folder, new files too (not plugins, logs or `*.bak*`)
-- git, lazygit, k9s, hunk, herdr, claude: only the config files listed there
+- `nvim/`, `tmux/`: the whole folder, new files too (not plugins, logs or `*.bak*`)
+- zsh, git, lazygit, k9s, hunk, herdr, claude: only the config files listed there
 - To add an app, follow the comment at the top of `.gitignore`. Allow single files, not the whole folder, if it may hold tokens.
 - `nvim/lazy-lock.json` is left out on purpose: every machine gets the newest plugins.
 
 ## Good to know
 
-- `~/.zshrc` is a link to `zsh/.zshrc`.
+- `~/.zshrc` is a link to `zsh/.zshrc`. Anything for one machine only goes in `~/.zshrc.local` (not in the repo).
 - `~/.claude/CLAUDE.md` (my instructions for Claude Code, every project) is a link to `claude/CLAUDE.md`.
 - `~/.claude/statusline-command.sh` is a link too. A new machine also needs this in `~/.claude/settings.json`:
   `"statusLine": {"type": "command", "command": "bash ~/.claude/statusline-command.sh"}`

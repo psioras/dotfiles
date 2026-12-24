@@ -31,6 +31,8 @@ case $mode in
   split)
     # new pane = normal local shell with the ssh command typed into it, so exit
     # (or a lost connection) returns to that shell instead of closing the pane
+    # ps loses the quotes, so "ssh host 'a; b'" retyped would run b here: open a plain shell instead
+    [[ $ssh_args == *[!A-Za-z0-9\ @._:/=,%+~-]* ]] && ssh_args=
     pane=$(tmux split-window -P -F '#{pane_id}' "$@") || exit
     if [ -n "$ssh_args" ]; then
       tmux send-keys -t "$pane" -l "ssh $ssh_args" \; send-keys -t "$pane" Enter

@@ -117,7 +117,7 @@ fv() {
     --multi \
     --preview='$BAT_BIN --color=always --style=numbers --line-range=:300 {} 2>/dev/null || cat {}' \
     --header='  Select file(s) to open in nvim  │  TAB to multi-select') \
-    && [[ -n "$files" ]] && nvim ${(f)files}
+    && [[ -n "$files" ]] && nvim -- ${(f)files}
 }
 
 fcd() {
@@ -141,7 +141,7 @@ frg() {
     return
   file=$(echo "$sel" | cut -d: -f1)
   line=$(echo "$sel" | cut -d: -f2)
-  nvim +"$line" "$file"
+  nvim +"$line" -- "$file"
 }
 
 fh() {
